@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head of QA питає · Квіз #19 — Різдвяний Survival Mode</title>
+<style>
+:root{color-scheme:light;--green:#173e35;--green2:#24594b;--cream:#f8f5ed;--white:#fffefa;--ink:#1e302d;--muted:#65716c;--gold:#e4c57f;--red:#a84b42;--line:#deded3}
+*{box-sizing:border-box}
+body{margin:0;background:#f2efe7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #cf9f3c;outline-offset:3px}
+main{width:min(100% - 32px,920px);margin:32px auto 42px}
+.hero{position:relative;overflow:hidden;padding:32px 38px 35px;background:var(--green);border-radius:24px;color:var(--white);box-shadow:0 12px 40px #173e3520}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border:1px solid #e4c57f35;border-radius:50%;width:320px;height:320px;right:-145px;top:-145px}
+.hero::after{width:420px;height:420px;right:-190px;top:-190px}
+.brand{color:var(--gold);font-size:13px;font-weight:650;letter-spacing:.045em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,5vw,47px);line-height:1.13;letter-spacing:-.045em;margin:12px 0 17px;max-width:760px}
+.hero p{max-width:710px;color:#e3e9e4;font-size:15px}.hero p+p{margin-top:12px}.hero .instructions{font-size:13px;color:var(--gold)}
+.sparkle{position:absolute;color:var(--gold);font-size:30px;right:36px;top:23px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px 32px;margin-top:20px;box-shadow:0 6px 26px #173e3508}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:600}
+progress{width:100%;height:8px;display:block;margin:10px 0 24px;border:0;border-radius:8px;overflow:hidden;background:#e8e8de;appearance:none}progress::-webkit-progress-bar{background:#e8e8de;border-radius:8px}progress::-webkit-progress-value{background:var(--green2);border-radius:8px}progress::-moz-progress-bar{background:var(--green2);border-radius:8px}
+h2{font-size:clamp(20px,3vw,27px);line-height:1.3;letter-spacing:-.025em;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:9px}
+.option{display:flex;text-align:left;align-items:center;gap:13px;width:100%;padding:13px 15px;border:1px solid #dcded4;background:#fff;border-radius:12px;color:var(--ink);line-height:1.4;min-height:56px;transition:background .15s,border .15s}
+.option:not(:disabled):hover{background:#f2f6f0;border-color:#789787}.option .letter{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#eeefe8;border-radius:7px;font-size:13px;font-weight:750;color:#50635b}
+.option .answer-text{flex:1}.option .mark{flex:none;font-weight:700;font-size:18px}
+.option.correct{border-color:#5a9b70;background:#eaf5e9}.option.correct .letter{background:#28634e;color:#fff}.option.correct .mark{color:#28634e}
+.option.wrong{border-color:#c47467;background:#faeae5}.option.wrong .letter{background:#a84b42;color:#fff}.option.wrong .mark{color:#a84b42}
+.feedback{border-radius:12px;padding:16px 18px;margin-top:16px;background:#edf5eb;border:1px solid #cce0d0}
+.feedback.wrong{background:#fff1e9;border-color:#e9cfc5}.feedback h3{font-size:16px;color:#28634e;margin-bottom:7px}.feedback.wrong h3{color:#a84b42}.feedback p{white-space:pre-line;font-size:15px;line-height:1.55}.feedback .explanation{border-top:1px solid #d7dcd1;padding-top:10px;margin-top:10px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:1px solid #cdd7cb;background:#fff;color:var(--green);border-radius:10px;font-size:14px;font-weight:650;padding:11px 17px;min-height:44px;text-align:center}.btn:hover:not(:disabled){background:#e9f1e7}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover:not(:disabled){background:#285b4c}.btn:disabled{opacity:.42}.nav .primary{margin-left:auto}
+.dots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:20px}.dot{display:grid;place-items:center;width:29px;height:29px;border:1px solid #dcded4;border-radius:50%;background:#fbfaf5;color:#59655f;font-size:12px}.dot.active{outline:2px solid #c8a05b;outline-offset:1px}.dot.good{background:#367252;color:white;border-color:#367252}.dot.bad{background:#a84b42;color:white;border-color:#a84b42}
+.result-head{text-align:center;background:var(--green);color:white;padding:25px;border-radius:16px;margin-bottom:20px}.result-head .score{display:block;color:var(--gold);font-size:clamp(50px,10vw,76px);line-height:1.05;font-weight:750;letter-spacing:-.06em;margin:6px 0 10px}.result-head h2{color:#fff;margin:0 0 6px}.result-head p{color:#e4ebe4;font-size:15px}
+.grades{display:grid;gap:8px;margin-top:18px}.grade{border:1px solid var(--line);display:flex;gap:13px;padding:12px;border-radius:12px;align-items:center}.grade.selected{border:2px solid #407456;background:#eef5e9;padding:11px}.range{width:51px;height:48px;display:grid;place-items:center;flex:none;border-radius:10px;font-weight:750;background:#f1e3df;color:#a84b42}.grade:nth-child(2) .range{background:#f6e8ce;color:#986520}.grade:nth-child(3) .range{background:#dfeadf;color:#39744a}.grade:nth-child(4) .range{background:#cfe6da;color:#28634e}.grade:nth-child(5) .range{background:#28634e;color:#f6d991}.grade strong{font-size:15px}.grade p{color:var(--muted);font-size:13px;margin-top:2px}
+.jira{padding-top:24px}.jira h2{margin-bottom:7px}.jira .intro{color:var(--muted);font-size:14px;margin-bottom:14px}.statuses{display:flex;flex-direction:column;gap:7px}.status{border:1px solid #e0e0d6;background:#fff;color:var(--ink);text-align:left;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:145px 1fr 18px;align-items:center;gap:10px;line-height:1.35}.status:hover{background:#f5f7f0}.status[aria-pressed=true]{background:#eaf2e6;border-color:#779b80}.status .tag{font-size:11px;font-weight:750;display:inline-block;width:fit-content;padding:4px 8px;border-radius:5px;background:#e9eae5;color:#52605a;white-space:nowrap;letter-spacing:.02em}.status .tag.green{background:#dfefe2;color:#306746}.status .tag.red{background:#f8e3df;color:#9e493e}.status .tag.amber{background:#faecd3;color:#916827}.status .tag.blue{background:#e1eaf5;color:#365c83}.status .check{color:var(--green);text-align:center;font-weight:800}
+.custom-label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:16px 0 5px}input{width:100%;border:1px solid #d4d8cc;border-radius:10px;padding:10px 12px;color:var(--ink);background:#fff}
+.chosen{margin-top:12px;padding:12px 14px;border:1px solid #e7dec9;background:#f9f4e7;border-radius:10px;font-size:14px}.chosen strong{color:var(--green)}.message{min-height:21px;margin-top:8px;color:var(--muted);font-size:13px}
+footer{padding:27px 20px 10px;color:var(--muted);text-align:center;font-size:14px}footer strong{display:block;color:var(--green);margin-top:12px}footer ul{display:table;margin:10px auto 16px;padding-left:22px;text-align:left}footer li{margin:3px 0}
+details{margin-top:20px}summary{cursor:pointer;color:var(--green);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:600px){main{width:calc(100% - 20px);margin:14px auto 24px}.hero{padding:23px 20px 26px;border-radius:17px}.sparkle{font-size:20px;right:18px;top:15px}.card{padding:20px 16px;border-radius:17px}.option{padding:10px}.option .letter{width:26px;height:26px}.nav .btn{padding:10px 12px}.status{grid-template-columns:1fr 18px;gap:4px 8px}.status .tag{grid-column:1}.status .status-text{grid-column:1}.status .check{grid-column:2;grid-row:1/3}.grade strong{font-size:14px}.grade p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="brand">Head of QA питає · Квіз #19</div><span class="sparkle" aria-hidden="true">✦</span>
+<h1>🎄 Різдвяний Survival Mode</h1>
+<p>Різдво наближається, мандарини куплені, відпустки погоджені. Але десь у беклозі ще ховається маленька правка, PM хоче встигнути зарелізитися, а продакшн не знає, що у людей свята.</p>
+<p>Перевіримо, наскільки ви готові до святкового режиму роботи в IT!</p>
+<p class="instructions">10 питань · 4 варіанти · одна правильна відповідь · трохи різдвяного сарказму</p>
+</header>
+<section class="card" id="quiz" aria-label="Різдвяний квіз">
+<div class="topline"><span id="questionNumber"></span><span id="answeredCount"></span></div>
+<progress id="progress" max="10" value="0" aria-label="Прогрес проходження"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options" class="options" role="group" aria-labelledby="question"></div>
+<div id="feedback" class="feedback" role="status" hidden></div>
+<div class="nav"><button type="button" class="btn" id="prev">← Попереднє</button><button type="button" class="btn primary" id="next" disabled>Наступне →</button></div>
+<div class="dots" id="dots" aria-label="Навігація між питаннями"></div>
+</section>
+<section class="card" id="result" aria-labelledby="resultTitle" hidden>
+<div class="result-head">
+<div>Ваш різдвяний результат</div>
+<span id="score" class="score"></span>
+<h2 id="resultTitle" tabindex="-1"></h2>
+<p id="resultDesc"></p>
+</div>
+<div class="nav"><button type="button" class="btn" id="review">Переглянути відповіді</button><button type="button" class="btn" id="copyResult">Копіювати результат</button><button type="button" class="btn primary" id="restart">Пройти ще раз</button></div>
+<div id="resultStatus" class="message" role="status"></div>
+<details open><summary>Градація результатів</summary><div class="grades" id="grades"></div></details>
+</section>
+<section class="card jira" aria-labelledby="jiraTitle">
+<h2 id="jiraTitle">🎁 Святковий інтерактив</h2>
+<p><strong>Якби ваш передсвятковий стан був статусом у Jira, як би він називався?</strong></p>
+<p class="intro">Обирайте свій статус або запропонуйте власний. Поділіться ним у коментарях!</p>
+<div id="statuses" class="statuses" role="group" aria-label="Святкові статуси"></div>
+<label class="custom-label" for="customStatus">Або придумайте власний статус</label>
+<input id="customStatus" type="text" maxlength="160" placeholder="Наприклад, Pending: Christmas miracle">
+<div class="chosen" id="chosen" hidden></div>
+<div class="nav"><button type="button" class="btn" id="clearStatus" disabled>Скинути</button><button type="button" class="btn primary" id="copyStatus" disabled>Копіювати статус</button></div>
+<div class="message" id="statusMessage" role="status"></div>
+</section>
+<footer><p>Нехай цього Різдва:</p><ul><li>маленькі правки залишаються маленькими;</li><li>критичні баги йдуть у відпустку разом із QA;</li><li>замовники вірять у різдвяні дива, але погоджують реалістичні дедлайни;</li><li>продакшн залишається стабільним;</li><li>робочі чати мовчать;</li><li>єдиним Blocker буде відсутність мандаринів.</li></ul><strong>Гарних свят, колеги! 🎄 Стабільного продакшну, адекватних дедлайнів та відпусток без робочих повідомлень!</strong></footer>
+</main>
+<script>
+"use strict";
+const questions=[
+{q:"Останній робочий день перед Різдвом. PM пропонує зарелізити маленьку правку. Ваші дії?",a:["Маленька правка — маленький регрес.","Уточнюю ризики, критичність та можливість відкласти реліз.","Починаю вигоряння.","Вітаю команду зі святами й виходжу з чату."],c:1,yes:"Розмір правки не визначає рівень ризику. Перед святами особливо важливо враховувати доступність команди, можливість моніторингу та відновлення системи у випадку інциденту.",no:"Маленька правка, великий інцидент. Схоже, хтось зустрічатиме Різдво з ноутбуком."},
+{q:"Як виглядає Definition of Done в останній робочий день року?",a:["Все, що не зроблено, автоматично стає планом на наступний рік.","Ноутбук закритий, мандарини почищені.","Девелопер сказав, що все працює.","Узгоджені критерії готовності виконані, залишкові ризики зафіксовані."],c:3,yes:"Свята не змінюють критеріїв готовності продукту. Definition of Done залишається Definition of Done, навіть якщо дуже хочеться перетворити його на Definition of December.",no:"На жаль, мандарини та закритий ноутбук ще не є затвердженими критеріями готовності продукту."},
+{q:"Колега пише вам під час відпустки: «Привіт, є маленьке питання». Що робимо?",a:["Якщо вже прочитали повідомлення — уточнюємо критичність і за потреби направляємо до чергового.","Видаляємо месенджер.","Відкриваємо ноутбук і повертаємося через три години.","Я сьогодні нічо не рішаю, я сніжинка."],c:0,yes:"Правильно організований процес передачі справ дозволяє команді працювати без залучення людей, які перебувають у відпустці. Відпочинок — це не віддалена робота в іншій географічній точці.",no:"Не зовсім. Потрібно знайти баланс між професійною відповідальністю та особистими кордонами. Хоча бути сніжинкою дуже спокусливо."},
+{q:"Команда пішла на корпоратив. Хто відповідає за продакшн?",a:["Той, хто найменше випив.","Той, хто останнім закрив Jira.","Заздалегідь визначений черговий.","Бог, моніторинг і святкове диво."],c:2,yes:"Відповідальність за реагування на інциденти має бути визначена заздалегідь. Черговий повинен мати необхідні доступи, інструкції та контакти для ескалації.\n\nСвяткове диво не є стратегією Risk Management.",no:"Святкове диво не входить до Incident Response Plan. А рівень тверезості колеги — не критерій розподілу відповідальності."},
+{q:"Замовник хоче додати ще одну фічу до кінця року. Яка найкраща відповідь?",a:["Звісно! У нас же ще цілих чотири години.","Оцінімо обсяг, ризики та доступність команди.","А ви вже написали листа Святому Миколаю?","Додаємо фічу до списку різдвяних бажань."],c:1,yes:"Нові вимоги потребують оцінки ресурсів, термінів, залежностей та ризиків. Бажання замовника встигнути до свят не збільшує пропускну здатність команди.",no:"Навіть Святий Миколай має обмежені ресурси, погоджений скоуп та дедлайн."},
+{q:"На Secret Santa вам випав розробник, який увесь рік повертав баги зі статусом «Cannot reproduce». Що подаруєте?",a:["Архів відеозаписів відтворення всіх багів за рік.","Сертифікат на курс «Як читати баг-репорти».","Футболку з написом «Works on my machine» та вимогу носити її на кожному дейлі.","Нормальний подарунок, а проблеми з відтворенням багів обговоримо після свят."],c:3,yes:"Робочі конфлікти та проблеми комунікації потрібно вирішувати через конструктивний діалог і вдосконалення процесів, а не через пасивну агресію.\n\nSecret Santa — не анонімний Performance Review.",no:"Хоча спокуса була великою, професійні образи краще залишити в беклозі. Не псуйте людині Різдво."},
+{q:"Як зрозуміти, що команда справді готова до свят?",a:["Визначені чергові, передані справи, узгоджені ризики, люди можуть відпочивати.","Усі таски переведені в Done незалежно від їхнього стану.","У Slack більше ялинок, ніж повідомлень.","Керівник перестав призначати зустрічі."],c:0,yes:"Готовність команди до свят визначається її операційною стабільністю, прозорістю відповідальності та здатністю підтримувати продукт за відсутності частини працівників.",no:"Наявність святкового настрою ще не означає операційну готовність команди. Ялинка є, а плану на випадок інциденту немає."},
+{q:"QA знаходить критичний баг за 15 хвилин до завершення останнього робочого дня перед святами. Що робити?",a:["Перевести системний час на січень.","Не створювати баг-репорт, щоб не псувати команді свята.","Зафіксувати дефект, оцінити його вплив, повідомити відповідальних та узгодити подальші дії.","Попросити Святого Миколая доставити hotfix."],c:2,yes:"Критичність дефекту не залежить від календаря. Необхідно оцінити бізнес-вплив, визначити відповідальних та прийняти рішення щодо виправлення, тимчасового обхідного рішення або відкладення релізу.",no:"На жаль, різдвяні свята не знижують Severity дефекту. А Святий Миколай не має доступу до репозиторію."},
+{q:"Що має зробити хороший керівник перед святами?",a:["Провести ще одну ретроспективу, щоб обговорити результати попередньої ретроспективи.","Подякувати команді, організувати передачу справ і дати людям відпочити.","Попросити всіх заповнити Performance Review до 25 грудня.","Запланувати стратегічну зустріч на 8:00 першого робочого дня після свят."],c:1,yes:"Керівник відповідає не лише за результати команди, а й за її довгострокову працездатність. Визнання внеску працівників, якісне планування та повноцінний відпочинок допомагають підтримувати мотивацію і запобігати виснаженню.",no:"Схоже, цього року команда попросить у Святого Миколая нового керівника."},
+{q:"Усі справи передані, ризики узгоджені, чергові призначені, відпустка розпочалася. Який ваш наступний крок?",a:["Періодично перевіряти Jira, щоб не втратити контроль.","Моніторити Slack між приготуванням святкових страв.","Взяти ноутбук із собою. Просто про всяк випадок.","Всім гарних свят, мене вже нема."],c:3,yes:"Якщо процеси побудовані правильно, система не повинна залежати від постійної присутності однієї людини. Вміння відключатися від роботи, довіряти команді та відпочивати — також професійна навичка.\n\nВітаємо! Ви офіційно сніжинка. ❄️",no:"Ноутбук поклади. Slack закрий. Jira не чіпай. Вчимося бути сніжинкою."}
+];
+const grades=[
+{min:0,max:2,r:"0–2",title:"Junior Christmas Survivor",desc:"Є над чим попрацювати. Схоже, ноутбук уже лежить у святковій валізі."},
+{min:3,max:4,r:"3–4",title:"Middle Mandarin Specialist",desc:"Базові знання є! Але поки що однією рукою чистиш мандарини, а іншою перевіряєш Slack."},
+{min:5,max:7,r:"5–7",title:"Senior Holiday Engineer",desc:"Хороший результат! Ризики розумієш, процеси контролюєш. Залишилося навчитися відпочивати."},
+{min:8,max:9,r:"8–9",title:"Christmas Team Lead",desc:"Майже ідеально! Команда готова до свят, продакшн під наглядом, мандарини закуплені."},
+{min:10,max:10,r:"10",title:"Head of Christmas",desc:"Бездоганно! Процеси побудовані, ризики враховані, відповідальність делегована. Вітаємо, ти офіційно сніжинка! ❄️"}
+];
+const statuses=[
+["BLOCKED","Blocked by Christmas","amber"],["WAITING","Waiting for a miracle",""],["READY","Ready for vacation","green"],["OFFLINE","Out of office mentally",""],["WON'T FIX","Won't fix until January",""],["CANNOT REPRODUCE","Cannot reproduce my motivation","blue"],["CLOSED","Closed for emotional maintenance",""],["IN PROGRESS","Вигоряння","red"],["RESOLVED","Я сніжинка ❄️","green"],["DONE","Всім гарних свят, мене вже нема","green"]
+];
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+let current=0,answers=Array(questions.length).fill(null),selectedStatus=-1;
+const completed=()=>answers.every(a=>a!==null);
+const score=()=>answers.reduce((s,a,i)=>s+(a===questions[i].c?1:0),0);
+const gradeFor=n=>grades.find(g=>n>=g.min&&n<=g.max);
+function goTo(i,focus=true){current=i;$("result").hidden=true;$("quiz").hidden=false;render();if(focus)$("question").focus({preventScroll:true});if(focus)$("quiz").scrollIntoView({block:"start",behavior:"auto"})}
+function render(){
+ const q=questions[current],chosen=answers[current],answered=chosen!==null;
+ const count=answers.filter(a=>a!==null).length;
+ $("questionNumber").textContent="Питання "+(current+1)+" з "+questions.length;
+ $("answeredCount").textContent="Відповіді: "+count+"/"+questions.length;
+ $("progress").value=count;$("question").textContent=(current+1)+". "+q.q;
+ $("options").replaceChildren();
+ q.a.forEach((value,i)=>{
+   const b=el("button","option");b.type="button";b.disabled=answered;b.setAttribute("aria-pressed",String(chosen===i));
+   b.append(el("span","letter","ABCD"[i]),el("span","answer-text",value));
+   if(answered&&i===q.c){b.classList.add("correct");b.append(el("span","mark","✓"));b.setAttribute("aria-label","Правильна відповідь: "+"ABCD"[i]+". "+value)}
+   else if(answered&&i===chosen){b.classList.add("wrong");b.append(el("span","mark","✕"));b.setAttribute("aria-label","Неправильна обрана відповідь: "+"ABCD"[i]+". "+value)}
+   b.addEventListener("click",()=>{if(answers[current]!==null)return;answers[current]=i;render();$("next").focus({preventScroll:true})});
+   $("options").append(b);
+ });
+ const f=$("feedback");f.replaceChildren();f.hidden=!answered;f.className="feedback"+(answered&&chosen!==q.c?" wrong":"");
+ if(answered){
+   if(chosen===q.c)f.append(el("h3","","✅ Правильна відповідь: "+"ABCD"[q.c]),el("p","",q.yes));
+   else{f.append(el("h3","","❌ Неправильна відповідь"),el("p","",q.no));const ex=el("div","explanation");ex.append(el("h3","","✅ Правильна відповідь: "+"ABCD"[q.c]),el("p","",q.yes));f.append(ex)}
+ }
+ $("prev").disabled=current===0;$("next").disabled=!answered;
+ $("next").textContent=current===questions.length-1?"Показати результат →":"Наступне →";
+ $("dots").replaceChildren();
+ questions.forEach((_,i)=>{const a=answers[i],b=el("button","dot"+(i===current?" active":"")+(a===null?"":a===questions[i].c?" good":" bad"),String(i+1));b.type="button";b.disabled=i>current&&a===null&&answers.slice(0,i).some(v=>v===null);b.setAttribute("aria-label","Питання "+(i+1)+(a===null?", без відповіді":a===questions[i].c?", правильно":", неправильно"));if(i===current)b.setAttribute("aria-current","step");b.addEventListener("click",()=>goTo(i));$("dots").append(b)});
+}
+function showResult(){
+ if(!completed())return;
+ const n=score(),g=gradeFor(n);
+ $("quiz").hidden=true;$("result").hidden=false;$("score").textContent=n+"/10";$("resultTitle").textContent=g.title;$("resultDesc").textContent=g.desc;
+ $("grades").replaceChildren();grades.forEach(item=>{const row=el("div","grade"+(item===g?" selected":""));const info=el("div");info.append(el("strong","",item.title),el("p","",item.desc));row.append(el("span","range",item.r),info);$("grades").append(row)});
+ $("resultStatus").textContent="";$("resultTitle").focus({preventScroll:true});$("result").scrollIntoView({block:"start",behavior:"auto"});
+}
+$("prev").addEventListener("click",()=>{if(current>0)goTo(current-1)});
+$("next").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1)goTo(current+1);else if(completed())showResult();else goTo(answers.indexOf(null))});
+$("review").addEventListener("click",()=>goTo(0));
+$("restart").addEventListener("click",()=>{answers=Array(questions.length).fill(null);goTo(0)});
+async function copyText(value,message){
+ try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);message.textContent="Скопійовано!";return}catch{}
+ const t=el("textarea");t.value=value;t.style.cssText="position:fixed;left:-1000px;top:0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch{}t.remove();
+ if(ok){message.textContent="Скопійовано!"}else{message.textContent="Скопіюйте текст вручну:";const input=el("textarea");input.value=value;input.readOnly=true;input.style.cssText="width:100%;min-height:70px;margin-top:8px";message.append(input);input.select()}
+}
+$("copyResult").addEventListener("click",()=>{if(!completed())return;const n=score(),g=gradeFor(n);copyText("🎄 Head of QA питає. Квіз #19 — Різдвяний Survival Mode: "+n+"/10. "+g.title+". "+g.desc,$("resultStatus"))});
+const statusButtons=statuses.map((item,i)=>{const b=el("button","status");b.type="button";b.append(el("span","tag "+item[2],item[0]),el("span","status-text",item[1]),el("span","check",""));b.addEventListener("click",()=>{selectedStatus=i;$("customStatus").value="";renderStatus()});$("statuses").append(b);return b});
+function statusValue(){const custom=$("customStatus").value.trim();return custom||(selectedStatus>=0?statuses[selectedStatus][0]+": "+statuses[selectedStatus][1]:"")}
+function renderStatus(){const text=statusValue();statusButtons.forEach((b,i)=>{b.setAttribute("aria-pressed",String(selectedStatus===i));b.lastElementChild.textContent=selectedStatus===i?"✓":""});$("chosen").hidden=!text;$("chosen").textContent=text?"Мій святковий статус: "+text:"";$("clearStatus").disabled=$("copyStatus").disabled=!text;$("statusMessage").textContent=""}
+$("customStatus").addEventListener("input",()=>{selectedStatus=-1;renderStatus()});
+$("clearStatus").addEventListener("click",()=>{selectedStatus=-1;$("customStatus").value="";renderStatus()});
+$("copyStatus").addEventListener("click",()=>{const v=statusValue();if(v)copyText("🎄 Мій святковий статус у Jira: "+v,$("statusMessage"))});
+render();renderStatus();
+</script>
+</body>
+</html>

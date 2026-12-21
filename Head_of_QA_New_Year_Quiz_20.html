@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head of QA питає · Квіз #20 — Підсумки року: IT Edition</title>
+<style>
+:root{color-scheme:light;--ink:#172b30;--muted:#52666b;--green:#173e35;--gold:#e5c27b;--cream:#f5f0e4;--blue:#202d43}
+*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:36px 20px 48px}header{margin-bottom:26px}header p{margin:0;color:var(--muted)}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:6px 0 0;letter-spacing:-.04em}h2,h3,p{margin:0}h2{font-size:clamp(24px,4vw,34px);line-height:1.15;color:var(--gold);letter-spacing:-.025em}h3{font-size:22px;line-height:1.2}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{background:#fff;border:1px solid #deded5;border-radius:20px;overflow:hidden;box-shadow:0 6px 28px #172b300b}.board,.oracle{padding:24px;text-align:center}.board{background:var(--green);color:white}.oracle{background:var(--blue);color:white}.sub{color:#f5f0e4;font-size:14px;margin:6px 0 18px}.board-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.cell{border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1/1;min-width:0;padding:4px;background:var(--cream);color:var(--green);font:600 clamp(10px,1.3vw,12px)/1.18 system-ui,sans-serif;overflow-wrap:anywhere;border-radius:5px;cursor:pointer;transition:background .15s,transform .15s;position:relative}.cell:hover:not(:disabled){background:#e8dfc7}.cell[aria-pressed=true]:not(.free){background:#467a61;color:#fff}.cell[aria-pressed=true]:not(.free)::before{content:"✓";font-size:13px;line-height:1}.cell.free{background:#ddb96e;color:#173e35;cursor:default;font-weight:800;opacity:1}.cell.win{border:2px solid #f6d991;box-shadow:inset 0 0 0 1px #e8bd64}.signature{font-size:12px;color:var(--gold);margin-top:16px}.controls{padding:20px 24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats div{padding:0 0 10px}.stats span{display:block;color:var(--muted);font-size:13px}.stats strong{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.result{text-align:center;border-top:1px solid #e8e7df;padding-top:16px;min-height:84px}.result p{margin-top:6px;color:var(--muted)}.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.action{font:600 14px/1.25 system-ui,sans-serif;border:1px solid #c9cfc5;background:white;color:var(--ink);padding:11px 14px;border-radius:9px;cursor:pointer;flex:1}.action:hover{background:#f5f3ed}.action:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #d5982e;outline-offset:3px}.message{font-size:13px;color:var(--muted);text-align:center;min-height:20px;margin-top:8px}.orb{position:relative;height:112px;display:grid;place-items:center;margin-bottom:8px}.crystal{width:84px;height:84px;border:1px solid var(--gold);background:radial-gradient(circle at 30% 20%,#5e7390,#435672 64%,#34435c);border-radius:50%;display:grid;place-items:center;font-size:52px;color:#f6d991;box-shadow:0 0 28px #f6d99123;z-index:1}.crystal:after{content:"";position:absolute;width:60px;height:14px;border-radius:50% 50% 28% 28%;background:#c5a26b;top:93px;left:calc(50% - 30px);box-shadow:0 4px 8px #0005}.stars{position:absolute;inset:0;color:var(--gold);font-size:19px;pointer-events:none}.stars span{position:absolute}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.number{font:700 24px/1 system-ui,sans-serif;background:#34435c;border:1px solid #ad966b;color:#f6d991;min-height:57px;border-radius:9px;cursor:pointer}.number:hover{background:#435672}.number[aria-pressed=true]{background:#ddb96e;color:#202d43}.fortune{min-height:168px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:17px 0 0;gap:8px}.fortune .glyph{font-size:26px}.fortune .index{font-size:13px;color:var(--gold)}.fortune h3{color:#f6d991}.fortune p{font-size:15px;max-width:430px}.hint{font-style:italic;color:var(--gold)}footer{text-align:center;margin-top:26px;color:var(--muted);font-size:14px}
+@media(min-width:1000px){.cell{font-size:12px}}
+@media(max-width:850px){.layout{grid-template-columns:1fr;max-width:580px;margin:auto}header{max-width:580px;margin:0 auto 24px}.cell{font-size:clamp(10px,2.1vw,13px)}}
+@media(max-width:500px){.cell{min-height:84px;aspect-ratio:auto}}
+@media(max-width:400px){main{padding:22px 10px 32px}.board,.oracle{padding:14px 10px}.controls{padding:16px}.board-grid{gap:3px}.cell{font-size:10px;padding:2px;line-height:1.1}.cell[aria-pressed=true]:not(.free)::before{font-size:10px}.numbers{gap:7px}.number{min-height:51px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* New Year retrospective */
+.hero{position:relative;overflow:hidden;padding:32px 38px 35px;background:var(--green);border-radius:24px;color:#fffefa;box-shadow:0 12px 40px #173e3520;max-width:none;margin-bottom:22px}
+.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #e4c57f38;width:385px;height:385px;border-radius:50%;right:-165px;top:-180px}
+.hero .brand{color:var(--gold);font-size:13px;font-weight:650;letter-spacing:.045em}
+.hero h1{font-size:clamp(29px,5vw,47px);line-height:1.13;letter-spacing:-.045em;margin:12px 0 17px}
+.hero p{max-width:780px;color:#e3e9e4;font-size:15px}.hero p+p{margin-top:12px}.hero .instructions{font-size:14px;color:var(--gold);font-weight:600}
+.sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.sections a{border:1px solid #e4c57f70;color:#f6d991;text-decoration:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600}.sections a:hover{background:#ffffff12}.sections a:focus-visible{outline:2px solid #f6d991;outline-offset:3px}
+.retro{padding:27px 32px;margin-bottom:27px;scroll-margin-top:12px}
+.retro h2,.interactive-title{color:var(--green);font-size:clamp(22px,3vw,27px);line-height:1.3;letter-spacing:-.025em;margin-bottom:16px}
+.retro-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:600}
+.retro progress{width:100%;height:8px;display:block;margin:10px 0 24px;border:0;border-radius:8px;overflow:hidden;background:#e8e8de;appearance:none}.retro progress::-webkit-progress-bar{background:#e8e8de;border-radius:8px}.retro progress::-webkit-progress-value{background:#397661;border-radius:8px}.retro progress::-moz-progress-bar{background:#397661;border-radius:8px}
+#retroQuestion{font-size:clamp(20px,3vw,25px);line-height:1.35;letter-spacing:-.025em;margin-bottom:16px}
+.retro-options{display:flex;flex-direction:column;gap:9px}
+.retro-option{display:flex;text-align:left;align-items:center;gap:13px;width:100%;padding:13px 15px;border:1px solid #dcded4;background:#fff;border-radius:12px;color:var(--ink);font:inherit;line-height:1.4;min-height:56px;cursor:pointer}
+.retro-option:hover{background:#f8f6f0;border-color:#a9a28d}.retro-option .letter{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#eeefe8;border-radius:7px;font-size:13px;font-weight:750;color:#50635b}
+.retro-option .answer-text{flex:1}.retro-option .mark{flex:none;font-weight:700;font-size:18px;color:#8f6720}
+.retro-option[aria-pressed=true]{border-color:#b8954f;background:#fbf4e3}.retro-option[aria-pressed=true] .letter{background:#ddb96e;color:#173e35}
+.retro-reaction{margin-top:12px;padding:12px 14px;border:1px solid #e5d6b3;background:#fbf4e3;border-radius:10px;font-size:14px;color:#574b33}.retro-reaction strong{color:#8f6720}.retro-outcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}.retro-outcome article{padding:18px;border:1px solid #e1dfd5;border-radius:12px;background:#faf9f4}.retro-outcome article:last-child{background:#edf4e9;border-color:#cddcc9;grid-column:1/-1}.retro-outcome article h3{color:var(--green);font-size:17px;line-height:1.35;margin-bottom:8px}.retro-outcome article p{font-size:15px;line-height:1.55}.retro-complete .result-kicker{font-size:13px;font-weight:650;color:var(--gold);margin:0 0 8px}.retro-details{margin-top:18px;border-top:1px solid #e1dfd5;padding-top:12px}.retro-details summary{cursor:pointer;color:var(--green);font-weight:650;font-size:14px}.retro-hint{margin-top:12px;font-size:13px;color:var(--muted)}
+.retro-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}.retro-nav .action{flex:none}.action.primary{background:var(--green);border-color:var(--green);color:white}.action.primary:hover:not(:disabled){background:#265949}
+.retro-dots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:18px}.retro-dot{display:grid;place-items:center;width:29px;height:29px;border:1px solid #dcded4;border-radius:50%;background:#fbfaf5;color:#59655f;font-size:12px;cursor:pointer}.retro-dot.active{outline:2px solid #b99551;outline-offset:1px}.retro-dot.answered{background:#ddb96e;border-color:#ddb96e;color:#173e35}
+.retro-complete{padding:21px 24px;background:var(--green);border-radius:15px;color:#fff;text-align:center}.retro-complete h3{color:var(--gold);font-size:24px;margin-bottom:9px}.retro-complete p{font-size:15px;margin-top:10px;color:#e5ebe5}
+.retro-summary{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.retro-summary li{padding:13px;border:1px solid #e1dfd5;border-radius:10px;background:#faf9f4}.retro-summary .summary-q{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.retro-summary .summary-a{font-size:15px;font-weight:650}
+.interactive-title{margin:0 0 13px}.layout{scroll-margin:20px}footer{margin-top:27px;padding:19px 10px 7px}footer ul{display:table;margin:10px auto 16px;padding-left:22px;text-align:left}footer li{margin:3px 0}footer strong{display:block;color:var(--green);font-size:16px;margin-top:12px}
+[hidden]{display:none!important}
+@media(min-width:851px) and (max-width:1000px){.cell{min-height:83px;aspect-ratio:auto}}
+@media(max-width:850px){.hero,.retro,.interactive-title{max-width:580px;margin-left:auto;margin-right:auto}.hero{padding:25px}.retro{padding:22px}.retro-summary,.retro-outcome{grid-template-columns:1fr}}
+@media(max-width:400px){.hero{padding:21px 17px}.retro{padding:18px 14px}.retro-option{padding:10px}.retro-option .letter{width:26px;height:26px}.retro-nav .action{padding:10px 12px}.retro-dots{gap:5px}}
+
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="brand">Head of QA питає · Квіз #20</p>
+  <h1>🥂 Підсумки року: IT Edition</h1>
+  <p>Ще один рік позаду. Релізи пережили, дедлайни посунули, технічний борг примножили, штучний інтелект інтегрували. Деякі навіть встигли сходити у відпустку.</p>
+  <p>Цього разу пропоную не перевіряти знання, а провести невеличку новорічну ретроспективу.</p>
+  <p class="instructions">Тут немає правильних чи неправильних відповідей. Обирайте те, у чому впізнаєте себе!</p>
+  </header>
+<section class="panel retro" id="retrospective" aria-labelledby="retroTitle">
+  <h2 id="retroTitle">Новорічна ретроспектива</h2>
+  <div id="retroQuiz">
+    <div class="retro-top"><span id="retroNumber"></span><span id="retroCount"></span></div>
+    <progress id="retroProgress" max="11" value="0" aria-label="Прогрес проходження"></progress>
+    <h3 id="retroQuestion" tabindex="-1"></h3>
+    <div class="retro-options" id="retroOptions" role="group" aria-labelledby="retroQuestion"></div>
+    <div id="retroReaction" class="retro-reaction" role="status" hidden></div>
+    <p class="retro-hint">Обирайте один варіант. За потреби відповідь можна змінити.</p>
+    <div class="retro-nav"><button class="action" type="button" id="retroPrev">← Попереднє</button><button class="action primary" type="button" id="retroNext" disabled>Наступне →</button></div>
+    <div class="retro-dots" id="retroDots" aria-label="Навігація між питаннями"></div>
+  </div>
+  <div id="retroResult" hidden>
+    <div class="retro-complete">
+      <p class="result-kicker">Твій персональний підсумок року</p>
+      <h3 id="retroResultTitle" tabindex="-1"></h3>
+      <p id="retroResultIntro"></p>
+    </div>
+    <div class="retro-outcome" id="retroOutcome"></div>
+    <p class="retro-hint">Це жартівлива рефлексія за твоїми відповідями, а не оцінка професійності.</p>
+    <div class="buttons"><button class="action" type="button" id="retroReview">Змінити відповіді</button><button class="action" type="button" id="retroReset">Пройти ще раз</button><button class="action primary" type="button" id="retroCopy">Копіювати підсумок</button></div>
+    <details class="retro-details" id="retroDetails"><summary>Усі мої відповіді (11)</summary><ol id="retroSummary" class="retro-summary"></ol><div class="buttons"><button class="action" type="button" id="retroCopyAnswers">Копіювати відповіді</button></div></details>
+    <div class="buttons"><a class="action primary" style="text-decoration:none;text-align:center" href="#bingoTitle">Далі — IT BINGO 2026 →</a><a class="action" style="text-decoration:none;text-align:center" href="#oracleTitle">Моє передбачення →</a></div>
+    <p id="retroStatus" class="message" role="status"></p>
+  </div>
+</section>
+<h2 class="interactive-title" id="interactiveTitle">Святкові інтерактиви</h2>
+
+<div class="layout">
+<section class="panel" aria-labelledby="bingoTitle">
+<div class="board">
+<h2 id="bingoTitle">✦ IT BINGO 2026 ✦</h2>
+<p class="sub">Annual Survival Report · Відмічай ситуації, які траплялися з тобою</p>
+<div class="board-grid" id="board" aria-label="Поле бінго"></div>
+<p class="signature">Head of QA питає · New Year Edition</p>
+</div>
+<div class="controls">
+<div class="stats" aria-live="polite"><div><span>Пережито ситуацій</span><strong id="count">0/24</strong></div><div><span>Зібрано BINGO</span><strong id="wins">0/12</strong></div></div>
+<div class="result" aria-live="polite"><h3 id="rank">Підозріло спокійний рік</h3><p id="winMessage">Збери горизонталь, вертикаль або діагональ!</p></div>
+<div class="buttons"><button class="action" id="copyBingo">Копіювати результат</button><button class="action" id="resetBingo">Скинути</button></div>
+<p class="message" id="bingoStatus" role="status"></p>
+</div>
+</section>
+<section class="panel" aria-labelledby="oracleTitle">
+<div class="oracle">
+<div class="orb" aria-hidden="true"><div class="stars"><span style="left:8%;top:6%">✦</span><span style="left:19%;top:65%">✧</span><span style="left:29%;top:12%">✦</span><span style="right:31%;top:0%">✧</span><span style="right:13%;top:18%">✦</span><span style="right:6%;top:64%">✧</span><span style="right:25%;top:80%">✦</span><span style="left:5%;top:75%">·</span></div><div class="crystal">✦</div></div>
+<h2 id="oracleTitle">IT ORACLE 2027</h2>
+<p class="sub">Обери своє щасливе число</p>
+<div class="numbers" id="numbers" aria-label="Числа для передбачення"></div>
+<div class="fortune" id="fortune" aria-live="polite"><p class="hint">Майбутнє ще не визначено...</p></div>
+<p class="signature">Head of QA питає · New Year Edition</p>
+</div>
+<div class="controls">
+<div class="buttons"><button class="action" id="copyFortune" disabled>Копіювати передбачення</button><button class="action" id="resetFortune" disabled>Обрати знову</button></div>
+<p class="message" id="fortuneStatus" role="status"></p>
+</div>
+</section>
+</div>
+<footer><p>Нехай у 2027 році:</p><ul><li>зарплати зростають швидше за технічний борг;</li><li>вимоги змінюються рідше за статуси в Jira;</li><li>релізи проходять без святкових див;</li><li>AI зменшує навантаження, а не кількість працівників;</li><li>керівники керують, а не мікроменеджать;</li><li>відпустки залишаються відпустками;</li><li>єдиним критичним інцидентом буде відсутність мандаринів.</li></ul><strong>З Новим роком, колеги! Нехай 2027 пройде всі Acceptance Criteria! 🥂</strong></footer>
+</main>
+<script>
+"use strict";
+const cells=["Реліз у п’ятницю","Мітинг про мітинг","Баг на проді","Зміна вимог після тестування","Таска на 5 хвилин, яка зайняла день","Працював у відпустці","Знайшов баг перед релізом","Хотів звільнитися","AI вигадав відповідь","Купив і не пройшов курс","Працював без вимог","Пережив реорганізацію","Я ВИЖИВ У 2026","Сказав «я ж казав»","Отримав повідомлення після роботи","Чекав на фідбек тиждень","Виправляв чужі помилки","Говорив із вимкненим мікрофоном","Недооцінив таску","Був на мітингу без мети","Знайшов баг у чужій фічі","Переніс відпустку","Почав нове життя з понеділка","Делегував і переробив","Пообіцяв більше не овертаймити"];
+const lines=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
+const predictions=[
+["Відпустка мрії","Твою відпустку не перерве жоден робочий чат. Ноутбук залишиться вдома.","🏖️"],
+["Рідкісний артефакт","Ти отримаєш таску з повними, актуальними та несуперечливими вимогами. Бережи її.","📄"],
+["Фінансове диво","Твоя зарплата зросте, а кількість обов’язків і мітингів — ні.","💰"],
+["Магія делегування","Ти делегуєш задачу і не будеш її переробляти. Навіть подумки.","🤝"],
+["Стабільність системи","Твій тестовий енвайронмент буде стабільним. Принаймні тоді, коли він тобі потрібен.","🖥️"],
+["Кар’єрне зростання","Ти отримаєш підвищення зарплати разом із підвищенням відповідальності. А не тільки другу частину.","📈"],
+["Закриття гештальту","Ти нарешті завершиш курс, придбаний ще два роки тому.","🎓"],
+["Історичний момент","Ти почуєш від розробника: «Так, це баг». Без суперечок, мітингів та додаткових доказів.","🐞"],
+["Нова глава","Ти працюватимеш там, де не потрібно рахувати дні до п’ятниці.","📖"],
+["Сила слова","Ти скажеш «ні», і світ не зруйнується. Продакшн, до речі, теж.","🛡️"],
+["Кінець епохи хаосу","Усі термінові задачі матимуть реальне обґрунтування терміновості.","⏳"],
+["Професійне просвітлення","Ти зрозумієш, що твоя цінність як спеціаліста не вимірюється кількістю овертаймів.","✨"]];
+const $=id=>document.getElementById(id);
+let marked=new Set([12]), chosen=-1;
+function getRank(n){return n<=4?"Підозріло спокійний рік":n<=9?"Middle IT Survivor":n<=14?"Senior Survival Specialist":n<=19?"Lead of Corporate Chaos":n<=23?"Head of Survival Department":"Chief Survival Officer"}
+function getWins(){return lines.filter(line=>line.every(i=>marked.has(i)))}
+const cellButtons=cells.map((cell,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="cell";b.textContent=cell;
+ if(i===12){b.disabled=true;b.classList.add("free");b.title="Центральна клітинка зараховується автоматично";}
+ b.addEventListener("click",()=>{if(marked.has(i))marked.delete(i);else marked.add(i);$("bingoStatus").textContent="";renderBingo()});
+ $("board").append(b);return b;
+});
+function renderBingo(){
+ const wins=getWins(),count=marked.size-1, winCells=new Set(wins.flat());
+ cellButtons.forEach((b,i)=>{b.setAttribute("aria-pressed",String(marked.has(i)));b.classList.toggle("win",winCells.has(i))});
+ $("count").textContent=count+"/24";$("wins").textContent=wins.length+"/12";$("rank").textContent=getRank(count);
+ $("winMessage").textContent=wins.length?"🎉 BINGO! Цей рік ви точно запам'ятаєте.":"Збери горизонталь, вертикаль або діагональ!";
+}
+const numberButtons=predictions.map((_,i)=>{const b=document.createElement("button");b.type="button";b.className="number";b.textContent=i+1;b.setAttribute("aria-label","Передбачення №"+(i+1));b.addEventListener("click",()=>{chosen=i;$("fortuneStatus").textContent="";renderFortune()});$("numbers").append(b);return b});
+function renderFortune(){
+ numberButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===chosen)));
+ const box=$("fortune");box.replaceChildren();
+ $("copyFortune").disabled=$("resetFortune").disabled=chosen<0;
+ if(chosen<0){const p=document.createElement("p");p.className="hint";p.textContent="Майбутнє ще не визначено...";box.append(p);return}
+ const [title,description,glyph]=predictions[chosen];
+ for(const [tag,cls,value] of [["div","glyph",glyph],["div","index","Передбачення №"+(chosen+1)],["h3","",title],["p","",description]]){const el=document.createElement(tag);el.className=cls;el.textContent=value;box.append(el)}
+}
+async function copyText(text,status){
+ try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(text);status.textContent="Скопійовано!";return}catch{}
+ const t=document.createElement("textarea");t.value=text;t.style.cssText="position:fixed;left:-1000px;top:0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch{}t.remove();
+ if(ok){status.textContent="Скопійовано!"}else{status.textContent="Автоматичне копіювання недоступне. Скопіюй текст вручну:";const input=document.createElement("textarea");input.value=text;input.readOnly=true;input.style.cssText="width:100%;margin-top:8px;min-height:72px";status.append(input);input.select()}
+}
+$("resetBingo").addEventListener("click",()=>{marked=new Set([12]);$("bingoStatus").textContent="";renderBingo()});
+$("copyBingo").addEventListener("click",()=>copyText("IT BINGO 2026: "+(marked.size-1)+"/24 ситуацій, "+getWins().length+" BINGO. Мій статус: "+getRank(marked.size-1)+".",$("bingoStatus")));
+$("resetFortune").addEventListener("click",()=>{chosen=-1;$("fortuneStatus").textContent="";renderFortune()});
+$("copyFortune").addEventListener("click",()=>{if(chosen>=0)copyText("Моє IT-передбачення на 2027 рік: "+predictions[chosen][0]+". "+predictions[chosen][1],$("fortuneStatus"))});
+renderBingo();renderFortune();
+// Retrospective: no correctness, scores, or grades.
+const retrospectiveQuestions=[
+["Який ваш головний професійний achievement цього року?",["Отримав підвищення.","Не звільнився.","Навчився делегувати, а не переробляти за всіма.","Навчився виглядати спокійно, коли все горить."]],
+["Яка фраза найкраще описує ваш робочий рік?",["Давайте винесемо це в окрему таску.","Це не входило в початковий скоуп.","А раніше воно працювало.","Давайте вже після свят."]],
+["Якби ваш робочий рік був баг-репортом, який би він мав Severity?",["Minor — були нюанси, але загалом непогано.","Major — працювати можна, але є питання.","Critical — дивом усе не впало.","Blocker — необхідний повний перезапуск системи."]],
+["Яку навичку ви найбільше прокачали цього року?",["Роботу зі штучним інтелектом.","Дипломатичне пояснення очевидних речей.","Вміння казати «ні» без почуття провини.","Вміння не писати те, що насправді думаєш."]],
+["Який ваш найбільший технічний борг перед самим собою?",["Недопройдені курси.","Недочитані книжки.","Недогуляна відпустка.","Недоспані години за останні п'ять років."]],
+["Який показник ви хотіли б покращити наступного року?",["Salary Growth Rate.","Work-Life Balance.","Meeting Reduction Rate.","Mental Stability Index."]],
+["Яку фічу ви б додали до Jira у 2027 році?",["Автоматичне відхилення тасок без вимог.","Кнопку «Я ж казав».","Автоматичне блокування повідомлень після робочого дня.","Автоматичне створення документації на основі телепатії."]],
+["Яке завдання ви переносите на наступний рік?",["Вивчити англійську.","Розібратися з автоматизацією.","Нарешті оновити резюме.","Почати жити, а не тільки працювати."]],
+["Якби можна було видалити один робочий процес назавжди, що б це було?",["Мітинги, які могли бути повідомленням.","Термінові таски, які три місяці лежали в беклозі.","Звіти, які ніхто не читає.","Узгодження результатів попереднього узгодження."]],
+["Яку професійну обіцянку ви дасте собі на наступний рік?",["Не брати на себе чужу відповідальність.","Не погоджуватися на нереалістичні дедлайни.","Не працювати під час відпустки.","Не давати обіцянок, які порушу вже в січні."]],
+["Якби ваш наступний рік мав Acceptance Criteria, якими б вони були?",["Зарплата зростає швидше за кількість обов'язків.","Кількість відпусток більша за кількість вигорянь.","Робота приносить задоволення, а не лише гроші.","Усі перелічені критерії обов'язкові для приймання."]]
+];
+const retroComments=[
+["Підвищення — це привід відсвяткувати. Бажано, щоб і зарплата отримала новий статус.","Не звільнитися вчасно — іноді окремий achievement. Вітаємо з проходженням річного survival mode.","Делегувати й не переробляти — це вже не просто навичка, а справжня управлінська магія.","Покерфейс під час пожежі — навичка, яку не завжди вказують у CV, але точно недооцінюють."],
+["Беклог прийняв чергову жертву. Нехай наступного року окремі таски справді закриваються.","Scope creep цього року мав достатньо шансів. Час повернути йому кордони.","Фраза, після якої починається розслідування. Нехай у 2027 таких загадок буде менше.","Найефективніший передсвятковий спосіб пріоритезації. Але не на весь наступний рік!"],
+["Приємно, коли річний регрес проходить майже без сюрпризів.","Загалом працює, але документація до цього року явно потребує оновлення.","Рік тримався на досвіді, терпінні та, можливо, каві. Час на технічне обслуговування себе.","Rollback у минуле не передбачений. Зате можна почати наступний рік з іншими правилами."],
+["Нехай AI і далі допомагає, а не генерує тобі додаткову роботу.","Професійна дипломатія — це коли навіть очевидне потрібно пояснити тричі, але спокійно.","Сказати «ні» й не написати до цього пояснювальну записку — прекрасний наступний рівень.","Не надіслане повідомлення — іноді найкращий результат комунікації."],
+["Курс не обов'язково проходити на швидкості 2x. Почни з того, що справді потрібно.","Нехай у новому році книжки будуть не лише у списку «прочитати».","Відпустка не повинна зникати з беклогу. Зарезервуй час на відпочинок.","Сон — не технічний борг, який варто нескінченно переносити."],
+["Нехай наступний salary review закінчиться цифрою, а не обіцянкою.","Нехай робочий день матиме не лише початок, а й кінець.","Нехай зустрічі нарешті почнуть зникати з календаря швидше, ніж у ньому з'являються.","Нехай питання «що горить?» частіше стосується свічок, а не роботи."],
+["Таку фічу варто поставити першою в беклог. Мрія всього QA-відділу.","Кнопка «Я ж казав» могла б зекономити цілий мітинг. Але надаємо перевагу конструктивному фідбеку.","Найкраща автоматизація — та, після якої можна спокійно вечеряти.","Телепатія ще не інтегрована. Зате документацію можна почати писати до релізу."],
+["Маленька регулярна практика краще за щорічну обіцянку вивчити все одразу.","Обери один практичний сценарій і почни з нього. Без шестимісячної підготовки до старту.","Резюме теж потребує релізів, а не нескінченного перебування у Draft.","Це завдання точно не варто переносити ще на рік."],
+["Не кожен мітинг заслуговує на інвайт. Нехай повідомлення частіше перемагають.","Терміновість має бути аргументом, а не властивістю всіх задач.","Якщо звіт ніхто не читає, час перевірити його бізнес-цінність.","Нехай погодження наступного погодження залишиться в архіві цього року."],
+["Нехай чужі задачі перестануть автоматично призначатися тобі.","Чесна оцінка термінів — це професіоналізм, а не брак лояльності.","Відпустку заплановано для відпочинку. Твоя присутність у Slack не критерій її успішності.","Краще одна здійсненна обіцянка, ніж десять, які не доживуть до лютого."],
+["Нехай зарплата нарешті випереджає накопичення відповідальності.","Нехай повноцінний відпочинок стане звичною частиною року, а не рідкісним achievement.","Нехай робота дає не лише дохід, а й відчуття, що тобі цікаво.","Усі критерії прийнято. Ніяких часткових релізів щастя!"]
+];
+const retroModes=[
+["Щасливий реліз 2026","У твоєму річному баг-репорті — Minor. Нюанси були, але в цілому рік пройшов приймання. За це вже можна відкрити шампанське."],
+["Стабільно, але є питання","Твій 2026 — Major: система працювала, але без кількох виправлень не обійшлося. Відзнач свої перемоги навіть у неідеальному році."],
+["Режим героїчного виживання","Ти описуєш рік як Critical. Нехай 2027 не потребує від тебе постійного героїзму: стабільні процеси важливіші за вічні термінові порятунки."],
+["Перезапуск із чистого аркуша","Твій 2026 отримав Severity Blocker. Наступний реліз — можливість переглянути правила гри, пріоритети та навантаження. Не все з минулого року варто переносити в новий."]
+];
+const retroAchievements=[
+"Підвищення — твоя перемога року.",
+"Ти обрав виживання як головне досягнення року. Не всі успіхи мають красиві цифри в презентації.",
+"Твоя головна перемога — навчитися делегувати, а не тримати все на собі.",
+"Твоя перемога — зберігати зовнішній спокій навіть у робочому хаосі."
+];
+const retroSkills=[
+"У новий рік забирай свою нову AI-компетенцію — використовуй її для реальної користі, а не для чергового хайпу.",
+"Твоя дипломатія — цінна навичка. Нехай не доводиться витрачати її лише на пояснення очевидного.",
+"Вміння сказати «ні» — твоя суперсила. Бережи її.",
+"Витримка у комунікації — твоя суперсила. Нехай буде більше можливостей відкрито й конструктивно говорити про проблеми."
+];
+const retroDebt=[
+"обери один недопройдений курс, який справді має цінність",
+"знайди час на книжки, які хочеться дочитати",
+"виділи час на повноцінну відпустку",
+"поверни в пріоритет повноцінний сон"
+];
+const retroPlans=[
+"почни з невеликих, але регулярних кроків в англійській",
+"виділи один практичний сценарій для освоєння автоматизації",
+"постав оновленню резюме конкретний дедлайн",
+"заплануй щось приємне для себе, що ніяк не пов’язане з роботою"
+];
+const retroPriorities=[
+"Нехай кожен Salary Review приносить реальне зростання.",
+"Нехай Work-Life Balance буде фактом, а не презентацією HR.",
+"Нехай твій Meeting Reduction Rate б’є всі рекорди.",
+"Нехай Mental Stability Index залишається високим навіть перед релізом."
+];
+const retroProcesses=[
+"мітинги, які могли бути повідомленням",
+"термінові задачі, що місяцями лежали в беклозі",
+"звіти, які ніхто не читає",
+"нескінченні погодження погоджень"
+];
+const retroJiraWishes=[
+"І бонусне побажання: жодної таски без нормальних вимог.",
+"І бонусне побажання: кнопка «Я ж казав» знадобиться тобі якомога рідше.",
+"І бонусне побажання: робочі повідомлення залишаться в робочому дні.",
+"І бонусне побажання: документація з’являтиметься вчасно навіть без телепатії."
+];
+const retroPromises=[
+"Нехай тобі вдається не брати на себе чужу відповідальність.",
+"Нехай адекватні дедлайни стануть правилом, а не винятком.",
+"Нехай у відпустку з тобою їдуть тільки валіза й гарний настрій — без ноутбука.",
+"Нехай обіцянки собі будуть реалістичними та здійсненними."
+];
+const retroAcceptance=[
+"Твій Acceptance Criterion на 2027: зарплата зростає швидше за кількість обов’язків. Нехай саме так і буде!",
+"Твій Acceptance Criterion на 2027: більше справжнього відпочинку, менше виснаження. Нехай саме так і буде!",
+"Твій Acceptance Criterion на 2027: робота приносить не лише гроші, а й задоволення. Нехай саме так і буде!",
+"Твої Acceptance Criteria на 2027: гідна зарплата, повноцінний відпочинок і задоволення від роботи. Бажаю, щоб усі три пройшли приймання!"
+];
+function buildRetroOutcome(a){
+ if(a.length!==11||a.some(n=>!Number.isInteger(n)||n<0||n>3))return null;
+ const [achievement,motto,severity,skill,debt,priority,jira,plan,process,promise,acceptance]=a;
+ return {
+  title:retroModes[severity][0],
+  intro:retroModes[severity][1],
+  sections:[
+   ["🏆 Твої досягнення 2026",retroAchievements[achievement]+" "+retroSkills[skill]],
+   ["🗃️ Що залишаємо у старому році","Твоя фраза року: «"+retrospectiveQuestions[1][1][motto].replace(/\.$/,"")+"». "+retroComments[1][motto]+" А разом із нею залишаємо "+retroProcesses[process]+"."],
+   ["🎯 Що забираємо у 2027","Без зайвого скоупу: "+retroDebt[debt]+" та "+retroPlans[plan]+". "+retroPromises[promise]+" "+retroJiraWishes[jira]],
+   ["🥂 Персональне новорічне побажання",retroPriorities[priority]+" "+retroAcceptance[acceptance]+" Гарних свят! Нехай 2027 буде роком, у якому ти не просто працюєш, а ще й живеш."]
+  ]
+ };
+}
+
+let retroIndex=0,retroAnswers=Array(retrospectiveQuestions.length).fill(null);
+const retroComplete=()=>retroAnswers.every(a=>a!==null);
+function retroEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function goRetro(i){retroIndex=i;$("retroQuiz").hidden=false;$("retroResult").hidden=true;renderRetro();$("retroQuestion").focus({preventScroll:true});$("retrospective").scrollIntoView({block:"start",behavior:"auto"})}
+function renderRetro(){
+ const [question,options]=retrospectiveQuestions[retroIndex],chosen=retroAnswers[retroIndex],count=retroAnswers.filter(a=>a!==null).length;
+ $("retroNumber").textContent="Питання "+(retroIndex+1)+" з "+retrospectiveQuestions.length;
+ $("retroCount").textContent="Обрано: "+count+"/"+retrospectiveQuestions.length;
+ $("retroProgress").value=count;$("retroQuestion").textContent=(retroIndex+1)+". "+question;
+ $("retroOptions").replaceChildren();
+ options.forEach((value,i)=>{
+   const b=retroEl("button","retro-option");b.type="button";b.setAttribute("aria-pressed",String(chosen===i));
+   b.append(retroEl("span","letter","ABCD"[i]),retroEl("span","answer-text",value));
+   if(chosen===i)b.append(retroEl("span","mark","✓"));
+   b.addEventListener("click",()=>{retroAnswers[retroIndex]=i;renderRetro();$("retroOptions").children[i].focus({preventScroll:true})});
+   $("retroOptions").append(b)
+ });
+ const reaction=$("retroReaction");reaction.hidden=chosen===null;reaction.replaceChildren();if(chosen!==null){reaction.append(retroEl("strong","","🎄 Коментар: "),retroEl("span","",retroComments[retroIndex][chosen]))}
+ $("retroPrev").disabled=retroIndex===0;$("retroNext").disabled=chosen===null;
+ $("retroNext").textContent=retroIndex===retrospectiveQuestions.length-1?"Завершити ретроспективу →":"Наступне →";
+ $("retroDots").replaceChildren();
+ retrospectiveQuestions.forEach((_,i)=>{const a=retroAnswers[i],b=retroEl("button","retro-dot"+(i===retroIndex?" active":"")+(a===null?"":" answered"),String(i+1));b.type="button";b.disabled=i>retroIndex&&a===null&&retroAnswers.slice(0,i).some(v=>v===null);b.setAttribute("aria-label","Питання "+(i+1)+(a===null?", без відповіді":", обрано відповідь"));if(i===retroIndex)b.setAttribute("aria-current","step");b.addEventListener("click",()=>goRetro(i));$("retroDots").append(b)})
+}
+function showRetroResult(){
+ if(!retroComplete())return;
+ $("retroQuiz").hidden=true;$("retroResult").hidden=false;$("retroSummary").replaceChildren();$("retroStatus").textContent="";$("retroDetails").open=false;
+ const outcome=buildRetroOutcome(retroAnswers);$("retroResultTitle").textContent=outcome.title;$("retroResultIntro").textContent=outcome.intro;
+ $("retroOutcome").replaceChildren();outcome.sections.forEach(([heading,body])=>{const article=retroEl("article");article.append(retroEl("h3","",heading),retroEl("p","",body));$("retroOutcome").append(article)});
+ retrospectiveQuestions.forEach(([q,a],i)=>{const li=retroEl("li");li.append(retroEl("span","summary-q",(i+1)+". "+q),retroEl("span","summary-a","ABCD"[retroAnswers[i]]+") "+a[retroAnswers[i]]));$("retroSummary").append(li)});
+ $("retroResultTitle").focus({preventScroll:true});$("retrospective").scrollIntoView({block:"start",behavior:"auto"});
+}
+$("retroPrev").addEventListener("click",()=>{if(retroIndex>0)goRetro(retroIndex-1)});
+$("retroNext").addEventListener("click",()=>{if(retroAnswers[retroIndex]===null)return;if(retroIndex<retrospectiveQuestions.length-1)goRetro(retroIndex+1);else if(retroComplete())showRetroResult();else goRetro(retroAnswers.indexOf(null))});
+$("retroReview").addEventListener("click",()=>goRetro(0));
+$("retroReset").addEventListener("click",()=>{retroAnswers=Array(retrospectiveQuestions.length).fill(null);goRetro(0)});
+$("retroCopyAnswers").addEventListener("click",()=>{if(!retroComplete())return;const text="🥂 Head of QA питає. Квіз #20 — Підсумки року: IT Edition\nМоя новорічна ретроспектива:\n\n"+retrospectiveQuestions.map(([q,a],i)=>(i+1)+". "+q+"\n"+("ABCD"[retroAnswers[i]])+") "+a[retroAnswers[i]]).join("\n\n");copyText(text,$("retroStatus"))});
+$("retroCopy").addEventListener("click",()=>{if(!retroComplete())return;const o=buildRetroOutcome(retroAnswers);copyText("🥂 Head of QA питає · Квіз #20\n"+o.title+"\n"+o.intro+"\n\n"+o.sections.map(([h,b])=>h+"\n"+b).join("\n\n"),$("retroStatus"))});
+renderRetro();
+
+</script>
+</body>
+</html>
